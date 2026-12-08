@@ -1,0 +1,238 @@
+{
+ "schema": 1,
+ "presets": [
+  {
+   "id": "P01",
+   "name": "Retain Same Woman",
+   "text": "Preserve the woman’s exact facial identity and facial structure, eyes, nose, lips, jawline, apparent age, hairstyle, hairline, hair length and colour, and natural skin tone. Preserve her original height, head-to-body scale, shoulders, chest, waist, abdomen, hips, thighs, legs and overall body proportions. Do not beautify, reconstruct her face, alter her build or introduce identity drift. Change only the explicitly requested attributes.",
+   "builtin": true,
+   "favorite": true,
+   "hotkey": null
+  },
+  {
+   "id": "P02",
+   "name": "Retain Same Man",
+   "text": "Preserve the man’s exact facial identity, facial structure, eyes, nose, lips, jawline, apparent age, hairstyle or bald head, hairline and natural skin tone. Preserve his original height, head size, shoulders, chest, waist, arms, legs and natural physique. Do not add muscular definition, enlarge his frame, age him or alter his identity unless explicitly requested.",
+   "builtin": true,
+   "favorite": true,
+   "hotkey": null
+  },
+  {
+   "id": "P03",
+   "name": "Retain Same Couple",
+   "text": "Preserve both people’s exact facial identities, facial structures, hairstyles, apparent ages, skin tones, head sizes, relative heights and established body proportions. Keep the woman’s chest, waist, abdomen, hips and thighs and the man’s natural physique consistent with the identity reference. Maintain each person’s distinct identity; do not interchange their features or clothing. Apply only the requested changes.",
+   "builtin": true,
+   "favorite": true,
+   "hotkey": null
+  },
+  {
+   "id": "P04",
+   "name": "Preserve Everything Else",
+   "text": "Make only the explicitly requested changes. Preserve all unaffected people, objects, clothing, accessories, expressions, pose, hand placement, background, lighting, camera angle, framing and composition. Avoid unrelated regeneration or stylistic changes.",
+   "builtin": true,
+   "favorite": true,
+   "hotkey": null
+  },
+  {
+   "id": "P05",
+   "name": "Bright Neutral Daylight",
+   "text": "Use bright, evenly distributed neutral daylight with soft natural shadows and balanced exposure. Remove unwanted red, orange and yellow colour casts. Preserve natural skin tones, original clothing colours and realistic contrast. Avoid overexposure and artificial glow.",
+   "builtin": true,
+   "favorite": false,
+   "hotkey": null
+  },
+  {
+   "id": "P06",
+   "name": "Natural Skin Texture",
+   "text": "Maintain realistic natural skin texture, subtle pores, fine facial detail and a natural matte finish. Avoid excessive smoothing, waxy or plastic skin, artificial shine, reddish tint and exaggerated retouching. Preserve identity and apparent age.",
+   "builtin": true,
+   "favorite": true,
+   "hotkey": null
+  },
+  {
+   "id": "P07",
+   "name": "Natural Anatomy and Scale",
+   "text": "Maintain anatomically plausible body proportions, realistic head-to-body scale, natural neck rotation, shoulder and hip alignment, correct limb connectivity, and realistic hands and fingers. Avoid extra or missing limbs, distorted joints, oversized hands or heads and unnatural body stretching. Preserve the reference build rather than imposing a generic idealized physique.",
+   "builtin": true,
+   "favorite": true,
+   "hotkey": null
+  },
+  {
+   "id": "P08",
+   "name": "Quality Restoration Only",
+   "text": "Restore image clarity and fine detail; reduce blur, grain and compression artifacts. Preserve exact facial appearance, skin texture, body proportions, pose, clothing, colours, framing and composition. Do not invent facial features or apply beauty retouching. Prefer non-generative restoration when sufficient.",
+   "builtin": true,
+   "favorite": false,
+   "hotkey": null
+  },
+  {
+   "id": "P09",
+   "name": "Pose Transfer Only",
+   "text": "Reference 1 defines the people, identities, hairstyles, body proportions and clothing. Reference 2 defines only the target pose, head orientation, torso rotation, shoulder and hip alignment, limb placement and relative positioning. Transfer the pose while retaining the people from reference 1. Do not copy reference 2’s faces, physique, clothing or background unless explicitly requested. Keep anatomically plausible contact and alignment.",
+   "builtin": true,
+   "favorite": false,
+   "hotkey": null
+  },
+  {
+   "id": "P10",
+   "name": "Preserve Original Clothing",
+   "text": "Preserve original garments, fabric, colours, fit, neckline, straps, seams, folds and accessories except for explicitly requested clothing changes. Keep unrelated clothing and body proportions unchanged.",
+   "builtin": true,
+   "favorite": false,
+   "hotkey": null
+  },
+  {
+   "id": "P11",
+   "name": "Preserve Background and Camera",
+   "text": "Preserve the original location, furniture, objects, perspective, camera angle, focal framing, crop and background detail. Change only the requested subject or region. Do not introduce new objects or alter the scene.",
+   "builtin": true,
+   "favorite": false,
+   "hotkey": null
+  },
+  {
+   "id": "P12",
+   "name": "Preserve Pose and Expression",
+   "text": "Preserve the original body positioning, head orientation, gaze, facial expression, shoulder and hip alignment, arm and hand placement and leg positioning, except where explicitly requested otherwise.",
+   "builtin": true,
+   "favorite": false,
+   "hotkey": null
+  },
+  {
+   "id": "P13",
+   "name": "Natural Average Male Build",
+   "text": "Maintain the man’s established natural average physique, realistic shoulders, arms and torso, without exaggerated muscularity or oversized body scale. Preserve his identity and relative height. Do not apply a fixed percentage reduction unless requested.",
+   "builtin": true,
+   "favorite": false,
+   "hotkey": null
+  },
+  {
+   "id": "P14",
+   "name": "Precise Local Proportion Adjustment",
+   "text": "Apply only the specified proportional adjustment to the named person and body region, using the original reference as the baseline. Keep adjacent anatomy naturally connected and preserve unrelated dimensions, identity, pose and clothing. Treat percentage changes as approximate unless a measurable geometric method is available; do not claim numerical accuracy without measurement.",
+   "builtin": true,
+   "favorite": false,
+   "hotkey": null
+  },
+  {
+   "id": "P15",
+   "name": "Preserve Colour During Lighting Edit",
+   "text": "Adjust illumination and white balance only. Preserve garment colours, natural skin tones, hair colour and background object colours. Avoid changing fabric, facial structure, body shape or scene content.",
+   "builtin": true,
+   "favorite": false,
+   "hotkey": null
+  },
+  {
+   "id": "P16",
+   "name": "Reference Identity Assignment",
+   "text": "Use the explicitly assigned identity reference for each person. Preserve distinct facial structure, hairstyle, apparent age and skin tone for each subject. Do not merge, exchange or average identities. Use the source image for all unspecified attributes.",
+   "builtin": true,
+   "favorite": false,
+   "hotkey": null
+  },
+  {
+   "id": "P17",
+   "name": "Photorealistic Finish",
+   "text": "Produce a natural photographic appearance with realistic detail, believable lighting, balanced exposure, natural textures and consistent perspective. Avoid CGI appearance, excessive sharpening, artificial smoothing and stylized facial reconstruction.",
+   "builtin": true,
+   "favorite": true,
+   "hotkey": null
+  },
+  {
+   "id": "P18",
+   "name": "Preserve Aspect and Full Framing",
+   "text": "Retain the original aspect ratio and framing. Do not stretch, squash, crop heads or limbs, or zoom unexpectedly. Preserve the original camera perspective unless the user requests a new view.",
+   "builtin": true,
+   "favorite": true,
+   "hotkey": null
+  }
+ ],
+ "combinations": [
+  {
+   "id": "C01",
+   "name": "Couple Quality",
+   "presets": [
+    "P03",
+    "P04",
+    "P06",
+    "P07",
+    "P17",
+    "P18"
+   ],
+   "note": "",
+   "builtin": true
+  },
+  {
+   "id": "C02",
+   "name": "Woman Edit",
+   "presets": [
+    "P01",
+    "P04",
+    "P07",
+    "P18"
+   ],
+   "note": "",
+   "builtin": true
+  },
+  {
+   "id": "C03",
+   "name": "Man Edit",
+   "presets": [
+    "P02",
+    "P04",
+    "P07",
+    "P18"
+   ],
+   "note": "",
+   "builtin": true
+  },
+  {
+   "id": "C04",
+   "name": "Neutral Light",
+   "presets": [
+    "P05",
+    "P15",
+    "P04"
+   ],
+   "note": "",
+   "builtin": true
+  },
+  {
+   "id": "C05",
+   "name": "Pose Transfer",
+   "presets": [
+    "P03",
+    "P09",
+    "P07",
+    "P18"
+   ],
+   "note": "Do not add P12 (Preserve Pose and Expression).",
+   "builtin": true
+  },
+  {
+   "id": "C06",
+   "name": "Restore Only",
+   "presets": [
+    "P08",
+    "P18"
+   ],
+   "note": "",
+   "builtin": true
+  },
+  {
+   "id": "C07",
+   "name": "Local Adjustment",
+   "presets": [
+    "P14",
+    "P04"
+   ],
+   "note": "Also tick the identity preset that applies (P01, P02 or P03).",
+   "builtin": true
+  }
+ ],
+ "selected": [
+  "P04"
+ ],
+ "settings": {
+  "mode": "compiled"
+ }
+}

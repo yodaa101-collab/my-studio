@@ -1,0 +1,12 @@
+{
+  "mage": {
+    "Balanced": {"verified": true, "better": false},
+    "High Quality": {"verified": true, "better": true, "skip_tasks": ["pose"]},
+    "Maximum Quality": {"verified": true, "better": false}
+  },
+  "klein": {
+    "Balanced": {"verified": true, "better": false},
+    "High Quality": {"verified": true, "better": true},
+    "Maximum Quality": {"verified": true, "better": false}
+  }
+}

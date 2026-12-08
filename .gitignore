@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+.release-build/
+build/
+dist/
+*.spec
+*.zip
+*.log
+*.local.json
+*.sqlite3
+PHASE13-REPORT.md

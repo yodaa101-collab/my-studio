@@ -1,6 +1,6 @@
 ﻿param(
     [ValidatePattern('^\d+\.\d+\.\d+(?:-[A-Za-z0-9.-]+)?$')]
-    [string]$Version = '0.1.0',
+    [string]$Version = '0.1.1',
     [string]$Python = (Join-Path $env:LOCALAPPDATA 'Microsoft\WindowsApps\python.exe'),
     [string]$BuildRoot = (Join-Path $PSScriptRoot '.release-build')
 )
@@ -29,7 +29,7 @@ try {
     )
     $workers = @(
         'qwen_staged_monitor.py', 'qwen_staged_common.py', 'release_backend.py',
-        'studio_paths.py', 'studio_region.py', 'memguard.py', 'pose_preview.py', 'qwen-stage0-pose.py',
+        'studio_paths.py', 'studio_region.py', 'memguard.py', 'pose_preview.py', 'pose_geometry.py', 'qwen-stage0-pose.py',
         'qwen-stage1-encode.py', 'qwen-stage2-sample.py'
     )
     foreach ($file in $workers) { $argsList += @('--add-data', (Join-Path $PSScriptRoot "$file;.")) }

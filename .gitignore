@@ -11,3 +11,5 @@ dist/
 *.local.json
 *.sqlite3
 PHASE13-REPORT.md
+
+local-evidence/

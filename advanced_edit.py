@@ -15,6 +15,7 @@ from tkinter import filedialog, messagebox, ttk
 from uuid import uuid4
 
 from memguard import windows_reader
+from pose_geometry import approval_block
 from pose_preview import load_monitor
 from release_backend import comfy_python, merged_available, setup_guide
 from studio_paths import DATA_DIR, output_folder
@@ -318,6 +319,9 @@ class AdvancedEdit:
     def show_pose(self, preview, output):
         if self.mode.get() != MODES[1]:
             return
+        self.pose_candidate = None
+        self.pose_approved = False
+        self.approve_button.configure(state="disabled")
         try:
             if image_signature(Path(self.reference.get().strip())) != preview:
                 self.status.set("The pose photo changed. Preview the current photo.")
@@ -325,21 +329,29 @@ class AdvancedEdit:
             image = tk.PhotoImage(master=self.root, file=str(output))
             factor = max(1, math.ceil(max(image.width(), image.height()) / 320))
             self.pose_image = image.subsample(factor, factor) if factor > 1 else image
-            self.pose_candidate = (preview, image_signature(output))
+            signature = image_signature(output)
         except (OSError, tk.TclError) as error:
             self.status.set(f"Could not show pose preview. {error}")
             return
         self.pose_thumbnail.configure(image=self.pose_image)
         self.pose_review.grid()
-        self.approve_button.configure(state="normal")
         try:
             diagnostics = json.loads(Path(output).with_suffix(".pose.json").read_text(encoding="utf-8"))
             people = diagnostics["people"]
-            coverage = ", ".join(f"{person['hips_visible']}/2 hips, {person['limbs_connected']}/4 limb chains"
+            blocked = approval_block(people)
+            cropped = any(person.get("cropped_at_bottom") is True for person in people)
+            coverage = ", ".join(f"{person['hips_visible']}/2 hips, {person['limbs_connected']}/4 complete limbs"
                                  for person in people)
-            self.status.set(f"{len(people)} pose(s): {coverage}. Check the skeleton before approving.")
         except (OSError, ValueError, KeyError, TypeError):
-            self.status.set("Check the people and limbs. Approve this skeleton or choose a different photo.")
+            self.status.set("Pose coverage could not be verified. Preview the pose photo again.")
+            return
+        crop_note = " The photo appears cropped at the bottom." if cropped else ""
+        if blocked:
+            self.status.set(blocked + crop_note)
+            return
+        self.pose_candidate = (preview, signature)
+        self.approve_button.configure(state="normal")
+        self.status.set(f"{len(people)} pose(s): {coverage}. Check the skeleton before approving." + crop_note)
 
     def approve_pose(self):
         if self.started is None and self.pose_candidate is not None:

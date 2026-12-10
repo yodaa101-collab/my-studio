@@ -18,6 +18,9 @@ def main():
     parser.add_argument("reference", type=Path)
     parser.add_argument("output", type=Path)
     parser.add_argument("cancel_file", type=Path)
+    parser.add_argument("--evidence", action="store_true")
+    parser.add_argument("--baseline-crop", action="store_true")
+    parser.add_argument("--pose-fp32", action="store_true")
     args = parser.parse_args()
     monitor = load_monitor()
     staging = ROOT / "qwen-stage"
@@ -29,7 +32,14 @@ def main():
         except OSError:
             monitor.emit("run_error", message="Another My Studio job is running. Wait for it to finish.")
             return 1
-        result = monitor.monitor("qwen-stage0-pose.py", [str(args.reference), str(args.output)],
+        flags = [str(args.reference), str(args.output)]
+        if args.evidence:
+            flags.append("--evidence")
+        if args.baseline_crop:
+            flags.append("--baseline-crop")
+        if args.pose_fp32:
+            flags.append("--pose-fp32")
+        result = monitor.monitor("qwen-stage0-pose.py", flags,
                                  args.output.parent, args.cancel_file)
         monitor.write_json(args.output.parent / "results.json", result)
         if result["outcome"] != "pass":

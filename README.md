@@ -83,7 +83,7 @@ The library starts empty so you stay in control. Type an instruction directly, a
 
 **Does it need the internet?** Only for the one-time setup (installing AI Playground and downloading the models). After that it works fully offline.
 
-**Is it free?** Yes. The code is open source under the MIT licence (see below for the models).
+**Is it free?** Yes. The code is open source under the GNU GPL v3 licence (see below for the models).
 
 **Does it work with NVIDIA or AMD graphics?** Not yet. My Studio uses Intel AI Playground, which needs Intel Arc graphics.
 
@@ -101,4 +101,4 @@ Build the Windows package with `build_release.ps1` (64-bit Python, Pillow and Py
 
 ## Licence
 
-My Studio's own code uses the [MIT licence](LICENSE). The Windows package also contains Python, Tcl/Tk, Pillow and the PyInstaller bootloader under their own terms. AI models are **not** included – you download them through AI Playground under their own licences. Details: [third-party notices](THIRD-PARTY.md).
+My Studio's own code is free software under the [GNU General Public License v3.0](LICENSE) (GPL-3.0-or-later), because it runs together with ComfyUI, which uses the same licence. You may use, share and sell it, as long as you pass on the same rights and the source code. The Windows package also contains Python, Tcl/Tk, Pillow and the PyInstaller bootloader under their own terms. AI models are **not** included – you download them through AI Playground under their own licences. Details: [third-party notices](THIRD-PARTY.md).

@@ -1,6 +1,6 @@
 # Third-party notices
 
-The MIT licence in this project applies to original My Studio code. The Windows bundle includes the Python runtime and standard library, Tcl/Tk, Pillow, and the PyInstaller bootloader under their respective upstream terms.
+Original My Studio code is licensed under the GNU General Public License v3.0 or later (see LICENSE). The Windows bundle includes the Python runtime and standard library, Tcl/Tk, Pillow, and the PyInstaller bootloader under their respective upstream terms.
 
 - Python uses the Python Software Foundation licence and includes components with separate notices. [Python licence and notices](https://docs.python.org/3/license.html)
 - Tcl and Tk use their upstream permissive licences. [Tcl/Tk terms](https://www.tcl-lang.org/software/tcltk/license.html)
